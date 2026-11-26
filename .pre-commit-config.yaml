@@ -1,0 +1,48 @@
+# Pre-commit hooks — https://pre-commit.com
+#
+# All hooks are defined locally (`repo: local`) and shell out to tools already
+# on the machine, so this repo owns its own checks instead of fetching them
+# from remote repos.
+#
+# Testing hooks are intentionally absent. Each tutorial is an exercise: tests
+# fail by default and the learner writes code to make them pass. Running
+# `make test` on every commit would block committing work on a deliberately
+# red tutorial. Run `make test` yourself when you think you're done.
+repos:
+  - repo: local
+    hooks:
+      - id: trailing-whitespace
+        name: fix trailing whitespace
+        entry: scripts/hooks/trailing-whitespace.sh
+        language: script
+        types: [text]
+
+      - id: end-of-file-fixer
+        name: ensure files end with a newline
+        entry: scripts/hooks/end-of-file-fixer.sh
+        language: script
+        types: [text]
+
+      - id: check-yaml
+        name: validate YAML
+        entry: scripts/hooks/check-yaml.sh
+        language: script
+        types: [yaml]
+
+      - id: check-added-large-files
+        name: reject files larger than 500 KiB
+        entry: scripts/hooks/check-added-large-files.sh
+        language: script
+        types: [file]
+
+      - id: ruby-syntax
+        name: ruby -c
+        entry: scripts/hooks/ruby-syntax.sh
+        language: script
+        types: [ruby]
+
+      - id: ruby-warnings
+        name: ruby -w -c
+        entry: scripts/hooks/ruby-warnings.sh
+        language: script
+        types: [ruby]
