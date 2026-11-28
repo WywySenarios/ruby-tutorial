@@ -30,7 +30,7 @@ The methods you need:
 
 Run the tests:
 
-```
+```sh
 make test-strings
 ```
 
